@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google Analytics GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GPYE1ZF2XC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GPYE1ZF2XC');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoFlow | 반복 업무에 더 이상 시간 쓰지 마세요</title>
+  <meta name="description" content="AutoFlow는 마케터, 기획자, 운영 담당자를 위한 AI 업무 자동화 컨설팅 서비스입니다. 월 49,000원부터.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    :root {
+      --blue: #3b63f0;
+      --purple: #7c3aed;
+      --grad: linear-gradient(135deg, #3b63f0 0%, #7c3aed 100%);
+      --ink: #1a1d2e;
+      --muted: #5b6075;
+      --line: #e8e9f0;
+      --bg-soft: #f7f7fb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* 헤더 */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    /* logo.png는 400x400 이미지 위쪽에 로고가 있어서, 로고 부분만 보이게 잘라 보여 줍니다 */
+    .logo { display: block; width: 180px; height: 38px; overflow: hidden; border-radius: 10px; }
+    .logo img { display: block; width: 190px; height: 190px; margin: -5px 0 0 -5px; }
+    .btn {
+      display: inline-block; border: 0; cursor: pointer;
+      font: inherit; font-weight: 700; text-decoration: none;
+      border-radius: 12px; transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-sm { padding: 10px 18px; font-size: 15px; background: var(--grad); color: #fff; }
+
+    /* 1. 히어로 */
+    .hero {
+      background: var(--grad);
+      color: #fff; text-align: center;
+      padding: 110px 0 120px;
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: auto -20% -60% -20%; height: 120%;
+      background: radial-gradient(closest-side, rgba(255,255,255,.18), transparent);
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(255,255,255,.18); font-size: 14px; font-weight: 600; margin-bottom: 22px;
+    }
+    .hero h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { font-size: clamp(17px, 2.4vw, 20px); opacity: .92; margin: 20px auto 36px; max-width: 620px; }
+    .btn-lg { padding: 18px 36px; font-size: 18px; background: #fff; color: var(--purple); box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+    .hero small { display: block; margin-top: 16px; font-size: 14px; opacity: .85; position: relative; z-index: 1; }
+    .hero .btn-lg { position: relative; z-index: 1; }
+
+    section { padding: 96px 0; }
+    .sec-title { text-align: center; margin-bottom: 52px; }
+    .sec-title h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: -0.02em; }
+    .sec-title p { color: var(--muted); margin-top: 10px; font-size: 17px; }
+
+    /* 2. 기능/혜택 */
+    .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .card {
+      border: 1px solid var(--line); border-radius: 18px; padding: 30px 24px;
+      background: #fff; transition: box-shadow .2s, transform .2s;
+    }
+    .card:hover { box-shadow: 0 14px 34px rgba(59,99,240,.12); transform: translateY(-4px); }
+    .icon {
+      width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+      background: var(--grad); color: #fff; margin-bottom: 18px;
+    }
+    .icon svg { width: 26px; height: 26px; }
+    .card h3 { font-size: 19px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 15px; }
+
+    /* 3. 후기 */
+    .reviews-bg { background: var(--bg-soft); }
+    .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .review { background: #fff; border-radius: 18px; padding: 30px; border: 1px solid var(--line); display: flex; flex-direction: column; }
+    .stars { color: #f5a524; letter-spacing: 2px; margin-bottom: 14px; }
+    .review blockquote { font-size: 18px; font-weight: 600; line-height: 1.5; flex: 1; }
+    .who { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--grad); color: #fff; display: grid; place-items: center; font-weight: 700; }
+    .who b { display: block; font-size: 15px; }
+    .who span { color: var(--muted); font-size: 14px; }
+
+    /* 4. CTA */
+    .cta-box {
+      background: linear-gradient(135deg, #141a3a 0%, #24215a 100%); color: #fff; border-radius: 28px;
+      padding: 64px 32px; text-align: center;
+    }
+    .cta-box h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; }
+    .cta-box p { opacity: .9; margin: 12px 0 30px; }
+    /* Tally 폼은 투명 배경이라 흰 카드 위에 올려 글자가 잘 보이게 합니다 */
+    .tally-box { max-width: 520px; margin: 0 auto; background: #fff; color: var(--ink); border-radius: 16px; padding: 20px 20px 4px; text-align: left; }
+    .price { margin-top: 18px; font-size: 15px; opacity: .9; }
+
+    /* 5. 푸터 */
+    footer { border-top: 1px solid var(--line); padding: 36px 0; color: var(--muted); font-size: 14px; }
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .social { display: flex; gap: 10px; }
+    .social a {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
+      display: grid; place-items: center; color: var(--muted); transition: color .15s, border-color .15s;
+    }
+    .social a:hover { color: var(--purple); border-color: var(--purple); }
+    .social svg { width: 18px; height: 18px; }
+
+    /* 모바일 */
+    @media (max-width: 900px) {
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .reviews { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      section { padding: 72px 0; }
+      .hero { padding: 80px 0 90px; }
+      .features { grid-template-columns: 1fr; }
+      .btn-sm { padding: 9px 14px; font-size: 14px; }
+      .logo { width: 150px; height: 32px; }
+      .logo img { width: 158px; height: 158px; margin: -4px 0 0 -4px; }
+      .foot { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="logo" aria-label="AutoFlow 홈"><img src="logo.png" alt="AutoFlow"></a>
+      <a href="#cta" class="btn btn-sm">무료 상담 신청하기</a>
+    </div>
+  </header>
+
+  <!-- 1. 히어로 -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge">마케터 · 기획자 · 운영 담당자를 위한</span>
+      <h1>반복 업무에<br>더 이상 시간 쓰지 마세요</h1>
+      <p>보고서·이메일·데이터 정리, AI가 80% 대신합니다.</p>
+      <a href="#cta" class="btn btn-lg">무료 상담 신청하기 →</a>
+      <small>월 49,000원부터 · 상담은 무료</small>
+    </div>
+  </section>
+
+  <!-- 2. 기능/혜택 -->
+  <section>
+    <div class="wrap">
+      <div class="sec-title">
+        <h2>AutoFlow가 해결해 드립니다</h2>
+        <p>세팅부터 운영, 효과 측정까지 한 번에</p>
+      </div>
+      <div class="features">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <h3>반복 업무 80% 자동화</h3>
+          <p>보고서, 이메일, 데이터 정리를 AI가 대신합니다.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          <h3>도구 설치부터 운영까지</h3>
+          <p>세팅부터 유지보수까지 한 번에 해결합니다.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
+          <h3>비용 절감 효과 측정</h3>
+          <p>자동화 전후 시간·비용 비교 리포트를 제공합니다.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <h3>비개발자 맞춤</h3>
+          <p>코딩을 몰라도 바로 쓸 수 있게, 월 49,000원부터 시작합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 사회적 증거 -->
+  <section class="reviews-bg">
+    <div class="wrap">
+      <div class="sec-title">
+        <h2>먼저 경험한 분들의 이야기</h2>
+        <p>시간이 줄고, 성과가 늘었습니다</p>
+      </div>
+      <div class="reviews">
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <blockquote>“매주 3시간 걸리던 보고서가 5분으로 줄었습니다”</blockquote>
+          <div class="who"><div class="avatar">김</div><div><b>김대리</b><span>IT 기업</span></div></div>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <blockquote>“비개발자인 저도 자동화 시스템을 갖게 됐어요”</blockquote>
+          <div class="who"><div class="avatar">박</div><div><b>박팀장</b><span>마케팅 에이전시</span></div></div>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <blockquote>“ROI가 첫 달부터 나왔습니다”</blockquote>
+          <div class="who"><div class="avatar">이</div><div><b>이사장</b><span>1인 기업</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CTA -->
+  <section id="cta">
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>반복 업무, 이제 AI에게 맡기세요</h2>
+        <p>이메일을 남겨 주시면 무료 상담 일정을 안내해 드립니다.</p>
+        <div class="tally-box">
+          <!-- Tally 폼 (ID: o9BeDN) -->
+          <iframe data-tally-src="https://tally.so/embed/o9BeDN?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="400" frameborder="0" title="무료 상담 신청 폼"></iframe>
+        </div>
+        <div class="price">월 49,000원부터 · 부담 없이 상담부터 시작하세요</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 푸터 -->
+  <footer>
+    <div class="wrap foot">
+      <div>© 2026 AutoFlow. All rights reserved.</div>
+      <div class="social">
+        <a href="#" aria-label="인스타그램"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="유튜브"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="링크드인"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://tally.so/widgets/embed.js"></script>
+</body>
+</html>
